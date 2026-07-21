@@ -68,6 +68,11 @@ https://www.gartner.com/en/newsroom/press-releases/2026-03-25-gartner-predicts-t
 
 **☆ Token-usage ориентиры** — агентные задачи SWE-bench-типа: ~1–3,5 млн токенов на задачу с ретраями (для параметра `n` в модели; проверять по первичным прогонам). **[РУЧНОЙ]** — плюс per-instance $-оценки из статей по агентам (SWE-agent, AutoCodeRover, e-Otter++ и др. на arXiv).
 
+> ✅ **Ориентир подтверждён данными** (Artificial Analysis, N=44): медиана `n` = **3,4 млн**
+> токенов на задачу. Считать надо `input + cache_write + output`; колонка `total_tokens`
+> в выгрузке включает кэшированный ввод повторно и завышает `n` примерно вдвое.
+> Разбор — в `data/COLLECTION_LOG.md`, раздел D*, и в `notebooks/m3_crossover.ipynb`, разд. 1.
+
 ---
 
 ## E. Возможности ИИ (для тайминга H1/H4)

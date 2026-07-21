@@ -9,7 +9,7 @@ Output: data/processed/unified_timeseries.csv
 import pandas as pd
 import numpy as np
 from pathlib import Path
-from datetime import datetime
+
 
 RAW_DIR = Path("data/raw")
 PROC_DIR = Path("data/processed")
@@ -35,27 +35,43 @@ def load_canaries():
                 "notes": "Employment index for software developers, age 22-25. Base=100 on 2022-11-01.",
             })
 
-    # Age × AI-exposure: take the aggregate (all ages, most-exposed quintile comparison)
+    # Age × AI-exposure.
+    # NB: the quintile is a ROW facet (column `exposure_quintile`), not a column name.
+    # An earlier version scanned df_exp.columns for "Quintile 5 (most exposed)", found
+    # nothing, and silently emitted zero rows — the failure was invisible because no
+    # consumer checked. Hence the explicit assertions below.
     df_exp = pd.read_csv(base / "canaries_age_by_exposure_results/canaries_age_by_exposure.csv")
     df_exp["observation_date"] = pd.to_datetime(df_exp["observation_date"])
 
-    # For now, add the most-exposed quintile for all ages pooled as a signal
-    for col in df_exp.columns:
-        if "Quintile 5 (most exposed)" in col:
-            for date, val in zip(df_exp["observation_date"], df_exp[col]):
-                if pd.notna(val):
-                    series.append({
-                        "observation_date": date,
-                        "value": val,
-                        "source": "Stanford Canaries Dashboard",
-                        "variable_type": "employment_index_ai_exposed",
-                        "geography": "US",
-                        "cohort": col,
-                        "notes": "Employment index by AI-exposure quintile (most exposed). All ages pooled.",
-                    })
-            break
+    assert "exposure_quintile" in df_exp.columns, \
+        f"ожидалась колонка exposure_quintile, есть: {list(df_exp.columns)}"
 
-    return pd.DataFrame(series)
+    QUINTILE = "Quintile 5 (most exposed)"
+    quintiles = set(df_exp["exposure_quintile"].unique())
+    assert QUINTILE in quintiles, f"нет квинтиля {QUINTILE!r}; есть: {sorted(quintiles)}"
+
+    most_exposed = df_exp[df_exp["exposure_quintile"] == QUINTILE]
+    age_cols = [c for c in df_exp.columns
+                if c not in ("observation_date", "exposure_quintile", "vintage")]
+
+    for age in age_cols:
+        for date, val in zip(most_exposed["observation_date"], most_exposed[age]):
+            if pd.notna(val):
+                series.append({
+                    "observation_date": date,
+                    "value": val,
+                    "source": "Stanford Canaries Dashboard",
+                    "variable_type": "employment_index_ai_exposed",
+                    "geography": "US",
+                    "cohort": f"{age} × {QUINTILE}",
+                    "notes": f"Employment index, age {age}, AI-exposure {QUINTILE}. "
+                             "Base=100 on 2022-11-01.",
+                })
+
+    out = pd.DataFrame(series)
+    n_exposed = (out["variable_type"] == "employment_index_ai_exposed").sum()
+    assert n_exposed > 0, "age × exposure не загрузился — проверь схему исходного CSV"
+    return out
 
 def load_indeed_vacancies():
     """Indeed Hiring Lab: software development job postings."""
@@ -192,7 +208,15 @@ def consolidate():
 
     # Ensure date format
     consolidated["observation_date"] = pd.to_datetime(consolidated["observation_date"])
-    consolidated["vintage"] = datetime.now().date().isoformat()
+
+    # Vintage берётся из данных, а не из системных часов: иначе выходной файл
+    # меняется каждый день и в git видно ложный диff при неизменных входах.
+    canaries_vintage = pd.read_csv(
+        RAW_DIR / "Stanford Canaries Dashboard/canaries_software_developers_results"
+                  "/canaries_software_developers.csv",
+        usecols=["vintage"],
+    )["vintage"].dropna().max()
+    consolidated["vintage"] = canaries_vintage
 
     # Save unified timeseries
     output_path = PROC_DIR / "unified_timeseries.csv"
