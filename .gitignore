@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SO Survey raw microdata (135MB, exceeds GitHub limit; reproducible via URL in data/COLLECTION_LOG.md)
+data/raw/so_survey_2025_results.csv
