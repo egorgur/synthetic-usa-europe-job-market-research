@@ -1,0 +1,222 @@
+"""
+Unified timeseries loader for employment, vacancies, macro controls, and AI metrics.
+
+Loads data from raw CSV sources and consolidates into a single standardized format:
+observation_date, value, source, variable_type, geography, notes
+
+Output: data/processed/unified_timeseries.csv
+"""
+import pandas as pd
+import numpy as np
+from pathlib import Path
+from datetime import datetime
+
+RAW_DIR = Path("data/raw")
+PROC_DIR = Path("data/processed")
+PROC_DIR.mkdir(exist_ok=True)
+
+def load_canaries():
+    """Stanford Canaries Dashboard: junior employment index."""
+    base = RAW_DIR / "Stanford Canaries Dashboard"
+    series = []
+
+    # Software developers by age: focus on Early Career 1 (22-25)
+    df = pd.read_csv(base / "canaries_software_developers_results/canaries_software_developers.csv")
+    df["observation_date"] = pd.to_datetime(df["observation_date"])
+    for date, val in zip(df["observation_date"], df["Early Career 1 (22-25)"]):
+        if pd.notna(val):
+            series.append({
+                "observation_date": date,
+                "value": val,
+                "source": "Stanford Canaries Dashboard",
+                "variable_type": "employment_index",
+                "geography": "US",
+                "cohort": "Early Career 1 (22-25)",
+                "notes": "Employment index for software developers, age 22-25. Base=100 on 2022-11-01.",
+            })
+
+    # Age × AI-exposure: take the aggregate (all ages, most-exposed quintile comparison)
+    df_exp = pd.read_csv(base / "canaries_age_by_exposure_results/canaries_age_by_exposure.csv")
+    df_exp["observation_date"] = pd.to_datetime(df_exp["observation_date"])
+
+    # For now, add the most-exposed quintile for all ages pooled as a signal
+    for col in df_exp.columns:
+        if "Quintile 5 (most exposed)" in col:
+            for date, val in zip(df_exp["observation_date"], df_exp[col]):
+                if pd.notna(val):
+                    series.append({
+                        "observation_date": date,
+                        "value": val,
+                        "source": "Stanford Canaries Dashboard",
+                        "variable_type": "employment_index_ai_exposed",
+                        "geography": "US",
+                        "cohort": col,
+                        "notes": "Employment index by AI-exposure quintile (most exposed). All ages pooled.",
+                    })
+            break
+
+    return pd.DataFrame(series)
+
+def load_indeed_vacancies():
+    """Indeed Hiring Lab: software development job postings."""
+    series = []
+
+    # US Software Development sector time series
+    df_us = pd.read_csv(RAW_DIR / "indeed_US_job_postings_by_sector_US.csv")
+    df_us["date"] = pd.to_datetime(df_us["date"])
+
+    for _, row in df_us[df_us["display_name"] == "Software Development"].iterrows():
+        if row["variable"] == "total postings":  # Use total, not new
+            series.append({
+                "observation_date": row["date"],
+                "value": row["indeed_job_postings_index"],
+                "source": "Indeed Hiring Lab (GitHub)",
+                "variable_type": "vacancy_index_softdev",
+                "geography": "US",
+                "cohort": None,
+                "notes": f"Job postings index for Software Development. Variable: {row['variable']}. Base=100 (2020-02).",
+            })
+
+    # EU country aggregates (DE, FR, GB as sample)
+    for country in ["DE", "FR", "GB"]:
+        df = pd.read_csv(RAW_DIR / f"indeed_{country}_job_postings_by_sector_{country}.csv")
+        df["date"] = pd.to_datetime(df["date"])
+
+        for _, row in df[df["display_name"] == "Software Development"].iterrows():
+            if row["variable"] == "total postings":
+                series.append({
+                    "observation_date": row["date"],
+                    "value": row["indeed_job_postings_index"],
+                    "source": "Indeed Hiring Lab (GitHub)",
+                    "variable_type": "vacancy_index_softdev",
+                    "geography": country,
+                    "cohort": None,
+                    "notes": f"Job postings index for Software Development, {country}. Base=100 (2020-02).",
+                })
+
+    return pd.DataFrame(series)
+
+def load_fred_macro():
+    """FRED: Federal Funds Effective Rate + Indeed softdev (redundant but from FRED)."""
+    series = []
+
+    # Federal Funds Effective Rate (H2: macro control)
+    df_rates = pd.read_csv(RAW_DIR / "fred_fedfunds.csv")
+    df_rates["observation_date"] = pd.to_datetime(df_rates["observation_date"])
+
+    for _, row in df_rates.iterrows():
+        if pd.notna(row["FEDFUNDS"]):
+            series.append({
+                "observation_date": row["observation_date"],
+                "value": row["FEDFUNDS"],
+                "source": "FRED (Federal Reserve)",
+                "variable_type": "interest_rate_fedfunds",
+                "geography": "US",
+                "cohort": None,
+                "notes": "Federal Funds Effective Rate (%). Monthly.",
+            })
+
+    # Indeed Software Development from FRED (for validation/comparison)
+    df_indeed = pd.read_csv(RAW_DIR / "fred_indeed_softdev_us.csv")
+    df_indeed["observation_date"] = pd.to_datetime(df_indeed["observation_date"])
+
+    for _, row in df_indeed.iterrows():
+        if pd.notna(row["IHLIDXUSTPSOFTDEVE"]):
+            series.append({
+                "observation_date": row["observation_date"],
+                "value": row["IHLIDXUSTPSOFTDEVE"],
+                "source": "FRED (Indeed)",
+                "variable_type": "vacancy_index_softdev",
+                "geography": "US",
+                "cohort": None,
+                "notes": "Software Development job postings index from Indeed (FRED IHLIDXUSTPSOFTDEVE). Daily. Base=100 (2020-02).",
+            })
+
+    return pd.DataFrame(series)
+
+def load_epoch_benchmarks():
+    """Epoch AI: SWE-bench Verified (model capabilities over time)."""
+    series = []
+
+    df = pd.read_csv(RAW_DIR / "epoch_benchmark_data/swe_bench_verified.csv")
+    df["Release date"] = pd.to_datetime(df["Release date"])
+
+    for _, row in df.iterrows():
+        series.append({
+            "observation_date": row["Release date"],
+            "value": row["mean_score"],
+            "source": "Epoch AI (SWE-bench Verified)",
+            "variable_type": "ai_capability_swe_bench",
+            "geography": "Global",
+            "cohort": row["Model version"],
+            "notes": f"SWE-bench Verified score. Model: {row['Model version']}, Org: {row['Organization']}.",
+        })
+
+    return pd.DataFrame(series)
+
+def load_epoch_prices():
+    """Epoch AI: LLM inference pricing trends."""
+    series = []
+
+    df = pd.read_csv(RAW_DIR / "epoch_aa_data_with_math5.csv")
+    df["Release Date"] = pd.to_datetime(df["Release Date"])
+
+    for _, row in df.iterrows():
+        if pd.notna(row["USD per 1M Tokens"]):
+            series.append({
+                "observation_date": row["Release Date"],
+                "value": row["USD per 1M Tokens"],
+                "source": "Epoch AI (Artificial Analysis)",
+                "variable_type": "ai_inference_price_per_1m_tokens",
+                "geography": "Global",
+                "cohort": row["Model Name"],
+                "notes": f"LLM inference price USD/1M tokens. Model: {row['Model Name']}.",
+            })
+
+    return pd.DataFrame(series)
+
+def consolidate():
+    """Consolidate all series into single wide dataframe."""
+    print("Loading data...")
+
+    dfs = [
+        load_canaries(),
+        load_indeed_vacancies(),
+        load_fred_macro(),
+        load_epoch_benchmarks(),
+        load_epoch_prices(),
+    ]
+
+    consolidated = pd.concat(dfs, ignore_index=True)
+    consolidated = consolidated.sort_values("observation_date").reset_index(drop=True)
+
+    # Ensure date format
+    consolidated["observation_date"] = pd.to_datetime(consolidated["observation_date"])
+    consolidated["vintage"] = datetime.now().date().isoformat()
+
+    # Save unified timeseries
+    output_path = PROC_DIR / "unified_timeseries.csv"
+    consolidated.to_csv(output_path, index=False)
+    print(f"✓ Consolidated {len(consolidated)} observations → {output_path}")
+
+    # Summary by source
+    print("\nSummary by source:")
+    for src in consolidated["source"].unique():
+        count = len(consolidated[consolidated["source"] == src])
+        types = consolidated[consolidated["source"] == src]["variable_type"].unique()
+        print(f"  {src}: {count} observations, {len(types)} types")
+
+    # Summary by variable type
+    print("\nSummary by variable type:")
+    for vtype in consolidated["variable_type"].unique():
+        count = len(consolidated[consolidated["variable_type"] == vtype])
+        geos = consolidated[consolidated["variable_type"] == vtype]["geography"].unique()
+        print(f"  {vtype}: {count} observations, geographies: {', '.join(geos)}")
+
+    # Date range
+    print(f"\nDate range: {consolidated['observation_date'].min()} → {consolidated['observation_date'].max()}")
+
+    return consolidated
+
+if __name__ == "__main__":
+    consolidate()
