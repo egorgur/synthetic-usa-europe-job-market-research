@@ -73,8 +73,25 @@
   - **Eckhardt & Goldschlag (2025)** — "AI and Jobs: The Final Word (Until the Next One)" — лагерь H3 (эффект мал), анализ CPS с 5 мерами AI-exposure.
   - **Dominski & Lee (2025)** — "Advancing AI Capabilities and Evolving Labor Outcomes" — лагерь H1 (структурный), анализ CPS с пятиуровневой шкалой AI-capability, динамическая Occupational AI Exposure Score; находит эффект на employment/unemployment/hours особенно для молодых, старых, college-educated.
 
-### D* Экономика инференса (M3): стоимость агентных задач — собрано (частично)
-Скачаны две статьи агентов; из них извлечены стоимость-за-задачу и retry-политика:
+### D* Экономика инференса (M3): `n` = токены на агентную задачу — ✅ БЛОКЕР ЗАКРЫТ
+**`artificial_analysis_coding_agents.csv`** [★] — спарсено 2026-07-21 через браузерную автоматизацию (Claude in Chrome) из RSC-payload страницы; данные структурные, не сняты с картинок.
+
+**44 агент-варианта**, колонки: `index_score`, `cost_usd_per_task`, `wall_time_sec`, `steps`, `input_tokens`, `cache_tokens`, `cache_write_tokens`, `output_tokens`, `cache_hit_rate`, `total_tokens`.
+
+Бенчмарк-база индекса: DeepSWE (113 задач) + Terminal-Bench v2 (84) + SWE-Atlas-QnA (124), average pass@1 по 3 прогонам. Индекс v1.2.
+
+> 📌 **Диапазон `n` (total_tokens на задачу), N=44:**
+> min **1.1M** · Q1 **4.0M** · медиана **6.5M** · Q3 **10.1M** · max **25.9M** (среднее 7.8M)
+>
+> Это **втрое-вшестеро выше** ориентира из `data_sources.md` (~1–3.5M) — важная поправка для M3.
+>
+> **Стоимость за задачу** (N=40): медиана **$1.79**, диапазон **$0.04 – $11.72**.
+>
+> ⚠️ **Ключевое для M3:** `cache_hit_rate` в среднем **~0.90** — то есть `p(t)` нельзя брать как цену за токен «в лоб»: ~90% входных токенов billed по cached-ставке. Эффективная цена за задачу зависит от кэша не меньше, чем от прайс-листа. Это самостоятельный аргумент в мост H4.
+
+Источник: https://artificialanalysis.ai/agents/coding-agents
+
+**Дополнительно — первичные прогоны агентов (для retry-политики и исторического сравнения):**
 
 **SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering** [★, arXiv 2312.XXXXX]
 - На SWE-bench full (2,294 задач): решает 12.47% (286) при GPT-4 Turbo
