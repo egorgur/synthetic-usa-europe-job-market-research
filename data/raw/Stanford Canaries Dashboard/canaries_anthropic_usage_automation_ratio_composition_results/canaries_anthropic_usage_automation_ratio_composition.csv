@@ -1,0 +1,37 @@
+observation_date,Age Group,Share,Usage Group,vintage
+2022-11-01,Early Career 1 (22-25),0.44120000000000004,No usage,2026-06-18
+2022-11-01,Early Career 2 (26-30),0.6079,No usage,2026-06-18
+2022-11-01,Developing (31-34),0.5008,No usage,2026-06-18
+2022-11-01,Mid-Career 1 (35-40),0.6799999999999999,No usage,2026-06-18
+2022-11-01,Mid-Career 2 (41-49),0.97,No usage,2026-06-18
+2022-11-01,Senior (50+),1.641,No usage,2026-06-18
+2022-11-01,Early Career 1 (22-25),0.7557999999999999,Quintile 1 (least usage),2026-06-18
+2022-11-01,Early Career 2 (26-30),1.193,Quintile 1 (least usage),2026-06-18
+2022-11-01,Developing (31-34),0.9783,Quintile 1 (least usage),2026-06-18
+2022-11-01,Mid-Career 1 (35-40),1.306,Quintile 1 (least usage),2026-06-18
+2022-11-01,Mid-Career 2 (41-49),1.755,Quintile 1 (least usage),2026-06-18
+2022-11-01,Senior (50+),2.907,Quintile 1 (least usage),2026-06-18
+2022-11-01,Early Career 1 (22-25),0.601,Quintile 2,2026-06-18
+2022-11-01,Early Career 2 (26-30),1.15,Quintile 2,2026-06-18
+2022-11-01,Developing (31-34),1.023,Quintile 2,2026-06-18
+2022-11-01,Mid-Career 1 (35-40),1.405,Quintile 2,2026-06-18
+2022-11-01,Mid-Career 2 (41-49),1.8659999999999999,Quintile 2,2026-06-18
+2022-11-01,Senior (50+),2.999,Quintile 2,2026-06-18
+2022-11-01,Early Career 1 (22-25),1.5879999999999999,Quintile 3,2026-06-18
+2022-11-01,Early Career 2 (26-30),2.762,Quintile 3,2026-06-18
+2022-11-01,Developing (31-34),2.527,Quintile 3,2026-06-18
+2022-11-01,Mid-Career 1 (35-40),3.764,Quintile 3,2026-06-18
+2022-11-01,Mid-Career 2 (41-49),5.3870000000000005,Quintile 3,2026-06-18
+2022-11-01,Senior (50+),8.839,Quintile 3,2026-06-18
+2022-11-01,Early Career 1 (22-25),1.3639999999999999,Quintile 4,2026-06-18
+2022-11-01,Early Career 2 (26-30),2.412,Quintile 4,2026-06-18
+2022-11-01,Developing (31-34),2.061,Quintile 4,2026-06-18
+2022-11-01,Mid-Career 1 (35-40),2.834,Quintile 4,2026-06-18
+2022-11-01,Mid-Career 2 (41-49),3.7359999999999998,Quintile 4,2026-06-18
+2022-11-01,Senior (50+),5.935,Quintile 4,2026-06-18
+2022-11-01,Early Career 1 (22-25),2.533,Quintile 5 (most usage),2026-06-18
+2022-11-01,Early Career 2 (26-30),4.532,Quintile 5 (most usage),2026-06-18
+2022-11-01,Developing (31-34),3.837,Quintile 5 (most usage),2026-06-18
+2022-11-01,Mid-Career 1 (35-40),5.248,Quintile 5 (most usage),2026-06-18
+2022-11-01,Mid-Career 2 (41-49),6.984,Quintile 5 (most usage),2026-06-18
+2022-11-01,Senior (50+),10.870000000000001,Quintile 5 (most usage),2026-06-18

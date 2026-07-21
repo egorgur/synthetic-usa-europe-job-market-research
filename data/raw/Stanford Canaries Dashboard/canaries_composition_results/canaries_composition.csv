@@ -1,0 +1,31 @@
+observation_date,Age Group,Share,Exposure Group,vintage
+2022-11-01,Early Career 1 (22-25),0.5793,Quintile 1 (least exposed),2026-06-18
+2022-11-01,Early Career 2 (26-30),0.7845,Quintile 1 (least exposed),2026-06-18
+2022-11-01,Developing (31-34),0.6361,Quintile 1 (least exposed),2026-06-18
+2022-11-01,Mid-Career 1 (35-40),0.8784000000000001,Quintile 1 (least exposed),2026-06-18
+2022-11-01,Mid-Career 2 (41-49),1.281,Quintile 1 (least exposed),2026-06-18
+2022-11-01,Senior (50+),2.255,Quintile 1 (least exposed),2026-06-18
+2022-11-01,Early Career 1 (22-25),1.312,Quintile 2,2026-06-18
+2022-11-01,Early Career 2 (26-30),1.823,Quintile 2,2026-06-18
+2022-11-01,Developing (31-34),1.448,Quintile 2,2026-06-18
+2022-11-01,Mid-Career 1 (35-40),1.9060000000000001,Quintile 2,2026-06-18
+2022-11-01,Mid-Career 2 (41-49),2.5989999999999998,Quintile 2,2026-06-18
+2022-11-01,Senior (50+),4.585,Quintile 2,2026-06-18
+2022-11-01,Early Career 1 (22-25),1.2409999999999999,Quintile 3,2026-06-18
+2022-11-01,Early Career 2 (26-30),1.913,Quintile 3,2026-06-18
+2022-11-01,Developing (31-34),1.528,Quintile 3,2026-06-18
+2022-11-01,Mid-Career 1 (35-40),1.994,Quintile 3,2026-06-18
+2022-11-01,Mid-Career 2 (41-49),2.6630000000000003,Quintile 3,2026-06-18
+2022-11-01,Senior (50+),4.522,Quintile 3,2026-06-18
+2022-11-01,Early Career 1 (22-25),1.421,Quintile 4,2026-06-18
+2022-11-01,Early Career 2 (26-30),3.074,Quintile 4,2026-06-18
+2022-11-01,Developing (31-34),3.073,Quintile 4,2026-06-18
+2022-11-01,Mid-Career 1 (35-40),4.6080000000000005,Quintile 4,2026-06-18
+2022-11-01,Mid-Career 2 (41-49),6.227,Quintile 4,2026-06-18
+2022-11-01,Senior (50+),9.274000000000001,Quintile 4,2026-06-18
+2022-11-01,Early Career 1 (22-25),2.732,Quintile 5 (most exposed),2026-06-18
+2022-11-01,Early Career 2 (26-30),5.061,Quintile 5 (most exposed),2026-06-18
+2022-11-01,Developing (31-34),4.238,Quintile 5 (most exposed),2026-06-18
+2022-11-01,Mid-Career 1 (35-40),5.844,Quintile 5 (most exposed),2026-06-18
+2022-11-01,Mid-Career 2 (41-49),7.924,Quintile 5 (most exposed),2026-06-18
+2022-11-01,Senior (50+),12.57,Quintile 5 (most exposed),2026-06-18

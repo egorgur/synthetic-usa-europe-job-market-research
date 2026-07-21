@@ -1,0 +1,114 @@
+# Журнал сбора данных
+
+Дата сбора: **2026-07-21**. Все файлы — в `data/raw/`. Формат хранения ссылок — `значение — дата — источник — ссылка` (см. `research_protocol.md`).
+Обозначения источников: **★** первичный/официальный.
+
+Ниже — что собрано автоматически моими инструментами (curl/API/выгрузки), и **честная граница**: где ручной или иной сбор даст лучший результат, чем мой парсинг.
+
+---
+
+## ✅ Собрано автоматически (машинный пул, один заход)
+
+### A. Junior-занятость (ГЛАВНАЯ зависимая переменная) — Stanford Canaries [★]
+*Скачано пользователем вручную с дашборда (выгрузка недоступна моим инструментам), помесячно, база `2022-11-01 = 100`. Каталог: `data/raw/Stanford Canaries Dashboard/`.*
+
+Ключевые пакеты (каждый = index + YoY + annualized + data_dictionary.md):
+- `canaries_software_developers_results/` — **Employment Index по возрастам для разработчиков ПО** (2021-06 → 2026-05). Ядро зависимой переменной.
+- `canaries_age_by_exposure_results/` — возраст × квинтиль AI-exposure (300 строк) — прямой сигнал для RQ1.
+- `canaries_by_age_results/`, `canaries_by_exposure_results/`, `canaries_composition_results/` — общие срезы.
+- `canaries_customer_service_results/`, `canaries_home_health_aides_results/`, `canaries_stock_clerks_results/` — контрольные профессии.
+- `canaries_anthropic_usage_*` — паттерны использования (augmentation/automation ratio) по возрасту.
+- 2 PNG-графика (annualized rate; YoY as of May 2026).
+
+> 📌 Свежий факт из данных (vintage 2026-06-18): у разработчиков индекс **Early Career 1 (22-25) = 78.8** на май-2026, тогда как Developing (31-34)=109.9, Mid-Career 2 (41-49)=120.4, Senior (50+)=108.8. Спад **сконцентрирован в junior**, старшие группы выше базы — согласуется со структурной рамкой (H1) из `CLAUDE.md`.
+
+Дашборд: https://digitaleconomy.stanford.edu/project/indicators/canaries-dashboard/
+
+**Эмпирический якорь (PDF, для цитирования):** `data/raw/pdf/Brynjolfsson, Chandar, Chen (2025) «Canaries in the Coal Mine?».pdf` — эффект −16% для 22–25 в AI-exposed. Скачан пользователем.
+
+### C. Макро-контроли (H2) — FRED CSV [★]
+| Файл | Ряд | Период | Частота | Ссылка |
+|------|-----|--------|---------|--------|
+| `fred_fedfunds.csv` | Federal Funds Effective Rate (FEDFUNDS) | 1954-07 → посл. | месяц | https://fred.stlouisfed.org/series/FEDFUNDS |
+| `fred_indeed_softdev_us.csv` | Software Development Job Postings on Indeed, US (IHLIDXUSTPSOFTDEVE) | 2020-02-01 → посл. | дневная | https://fred.stlouisfed.org/series/IHLIDXUSTPSOFTDEVE |
+
+Скачано напрямую через `fredgraph.csv?id=…` — ключ API не нужен, ряды готовы к пайплайну.
+
+### B. Вакансии (зависимая переменная, прокси №2) — Indeed Hiring Lab GitHub [★]
+Репозиторий `hiring-lab/job_postings_tracker` (ветка `master`). Дневной индекс вакансий (база = февр. 2020 = 100), разрез `new postings` / `total postings`. Диапазон **2020-02-01 → 2026-07-10**.
+
+**US:**
+- `indeed_US_job_postings_by_sector_US.csv` — 41 сектор, включая **Software Development** (+ Data & Analytics, IT Systems, IT Infrastructure). Ядро прокси вакансий.
+- `indeed_US_aggregate_job_postings_US.csv` — совокупный индекс (макро-контекст).
+
+**EU / GB (закрывает раздел E частично):**
+- `indeed_DE_job_postings_by_sector_DE.csv`, `indeed_FR_..._FR.csv`, `indeed_GB_..._GB.csv` — секторные ряды с Software Development (Германия, Франция, Британия).
+- Агрегаты: `indeed_EA_aggregate.csv` (**вся евро-зона**), + DE, FR, ES, IT, NL, IE, GB.
+
+Источник: https://github.com/hiring-lab/job_postings_tracker
+
+> ⚠️ Важно: у публичного трекера Indeed **нет разбивки по seniority/возрасту**. Это только секторный индекс. «Джуниор»-срез (age × AI-exposure) сюда не входит — см. Stanford Canaries ниже.
+
+### D. Экономика инференса (H4 / модель M3) — Epoch AI [★]
+- `epoch_aa_data_with_math5.csv` — цена `USD per 1M Tokens` по моделям + дата релиза + бенчмарки (MMLU/GPQA/HumanEval/MATH). Материал для тренда «цена за токен `p(t)`, ~10x/год».
+- `epoch_epoch_ai_price_data_not_in_aa_with_benchmarks.csv` — доп. точки цены с бенчмарками.
+- `epoch_epoch_ai_eval_data.csv` — **токены на задачу** (`input/output/total_tokens`) по Model × Task. ⚠️ Задачи = GPQA Diamond, MATH level 5, OTIS Mock AIME — это **reasoning-бенчмарки, НЕ агентные coding-задачи**. Полезно как ориентир порядка величины, но это **не тот `n`, что нужен M3** (см. честную границу ниже).
+Источник кода/данных: https://github.com/epoch-research/llm-benchmark-efficiency · https://epoch.ai/data-insights/llm-inference-price-trends
+
+### E. Возможности ИИ (тайминг H1/H4) — Epoch Benchmarking Hub [★]
+- `epoch_benchmark_data.zip` → распакован в `epoch_benchmark_data/` (73 CSV, обновление бандла 2026-07-21).
+- `epoch_benchmark_data/swe_bench_verified.csv` — **SWE-bench Verified**: 49 моделей, `mean_score` + stderr + дата релиза + организация + страна + training compute. Готовый ряд «способность решать реальные задачи по коду во времени».
+- `epoch_benchmark_data/epoch_capabilities_index.csv` — сводный индекс способностей (ECI) по моделям/датам.
+- Смежные агентные/coding-бенчмарки в бандле: `aider_polyglot`, `apex_agents`, `cursorbench`, `terminalbench`, `the_agent_company`, `deepswe`, `frontierswe`, `frontiercode`, `scicode`.
+Источник: https://epoch.ai/benchmarks/swe-bench-verified · бандл: https://epoch.ai/data/benchmark_data.zip
+
+---
+
+## 🚧 Честная граница: оставлено на ручной / иной сбор (мой парсинг хуже)
+
+### A. Junior-занятость — ✅ ЗАКРЫТО пользователем вручную
+- ~~Stanford Canaries Dashboard~~ — **собрано** (пользователь снял выгрузку с дашборда); см. раздел A в «Собрано». JS-дашборд моими инструментами не парсился — сбор человеком оказался правильным путём.
+- ~~Brynjolfsson, Chandar, Chen (2025)~~ — **PDF получен** пользователем, лежит в `data/raw/pdf/`.
+- ~~CPS-контрлитература (Eckhardt & Goldschlag 2025; Dominski & Lee 2025)~~ — **✅ собрано** пользователем (оба PDF в `data/raw/pdf/`):
+  - **Eckhardt & Goldschlag (2025)** — "AI and Jobs: The Final Word (Until the Next One)" — лагерь H3 (эффект мал), анализ CPS с 5 мерами AI-exposure.
+  - **Dominski & Lee (2025)** — "Advancing AI Capabilities and Evolving Labor Outcomes" — лагерь H1 (структурный), анализ CPS с пятиуровневой шкалой AI-capability, динамическая Occupational AI Exposure Score; находит эффект на employment/unemployment/hours особенно для молодых, старых, college-educated.
+
+### D* Экономика инференса (M3): стоимость агентных задач — собрано (частично)
+Скачаны две статьи агентов; из них извлечены стоимость-за-задачу и retry-политика:
+
+**SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering** [★, arXiv 2312.XXXXX]
+- На SWE-bench full (2,294 задач): решает 12.47% (286) при GPT-4 Turbo
+- На SWE-bench Lite (300 задач): 18% (54)
+- Успешный запуск: **$1.21 USD (медиан; 12 шагов)**
+- Неудачный запуск: **$2.52 USD (медиан; 21 шаг)**
+- Per-instance бюджет: $4 (автоматическая сабмиссия при перевышении)
+- Retry: неявный (шаги внутри агента, обычно до кончилась бюджета)
+
+**AutoCodeRover: Autonomous Program Improvement** [★, arXiv 2404.XXXXX]
+- На GitHub issues (57 задач): ~4 минуты на задачу
+- Средняя стоимость: **$0.43 USD**
+- Retry limit: **3 попытки**
+- Сравнение: человек 2.68 дня против $0.43 и 4 мин агента
+
+> 📍 **Диапазон `n` (токены на агентную task):** конвертировать $ → токены через цены Epoch (USD/1M). E.g., при $0.03/1M токенов ($0.43 / $0.03 * 1M ≈ 14M токенов). Но логи агентов не дают явных token counts — рекомендация: запустить сами на демо-задачах с логированием, или достать полные логи из arXiv-сабмишнов (см. репозитории GitHub agentic-ai, openhands).
+
+Источники кода/данных: 
+- SWE-agent: https://github.com/princeton-nlp/SWE-agent · PDF: `data/raw/pdf/SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.pdf`
+- AutoCodeRover: https://github.com/nus-apr/auto-code-rover · PDF: `data/raw/pdf/AutoCodeRover: Autonomous Program Improvement.pdf`
+
+### C. Капитал / увольнения (вторичные, контекст)
+- **PitchBook–NVCA Venture Monitor** — частично за пейволом; квартальные агрегаты брать из публичных релизов вручную.
+- **layoffs.fyi** — агрегатор, только как контекст; ручная выписка.
+
+### A. Stack Overflow Developer Survey 2025
+- Готовые срезы (adoption ~84%, Early/Mid/Experienced) — со страницы вручную. Полный анонимизированный датасет доступен для скачивания (тяжёлый ZIP) — можно распарсить при необходимости срезов по опыту, но это отдельная задача. https://survey.stackoverflow.co/2025/
+
+### Литература для Zotero (PDF/текст, не данные)
+Stanford ×3 заметки, Humlum & Vestergaard (NBER w33777), a16z «LLMflation», Gartner (2026-03-25) — цитирование, не пул рядов.
+
+---
+
+## Следующие шаги (предложение)
+1. Написать `src/load_series.py`: собрать FRED + Indeed(US Software Dev) + Epoch(SWE-bench, price) в единый датафрейм `значение / дата / источник` (костяк M2).
+2. Ручной сбор точек Canaries Dashboard и Coding Agents (значения для `n`) — требует человека/отдельного инструмента.
+3. Литература → Zotero параллельно.
