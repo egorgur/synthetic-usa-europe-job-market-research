@@ -1,0 +1,151 @@
+tokens_sent,tokens_received,tokens_total,api_calls,instance_cost,exit_status,submission,instance,date,family
+233992,2816,236808,19,3.7210800000000006,submitted,20240402_sweagent_claude3opus,astropy__astropy-12907,2024-04-02,sweagent
+110476,787,111263,11,1.716165,submitted,20240402_sweagent_claude3opus,astropy__astropy-7606,2024-04-02,sweagent
+257018,2146,259164,23,4.016220000000001,submitted (exit_cost),20240402_sweagent_claude3opus,django__django-11206,2024-04-02,sweagent
+72791,462,73253,4,1.126515,submitted,20240402_sweagent_claude3opus,django__django-11740,2024-04-02,sweagent
+262146,1919,264065,26,4.076114999999999,submitted (exit_cost),20240402_sweagent_claude3opus,django__django-12262,2024-04-02,sweagent
+77607,1034,78641,7,1.241655,submitted,20240402_sweagent_claude3opus,django__django-13089,2024-04-02,sweagent
+260036,1740,261776,24,4.03104,submitted (exit_cost),20240402_sweagent_claude3opus,django__django-13406,2024-04-02,sweagent
+236740,2164,238904,19,3.7134,submitted,20240402_sweagent_claude3opus,django__django-13821,2024-04-02,sweagent
+261510,1831,263341,19,4.059975,submitted (exit_cost),20240402_sweagent_claude3opus,django__django-14351,2024-04-02,sweagent
+49146,468,49614,5,0.77229,submitted,20240402_sweagent_claude3opus,django__django-14765,2024-04-02,sweagent
+265268,1751,267019,23,4.110345,submitted (exit_cost),20240402_sweagent_claude3opus,django__django-15277,2024-04-02,sweagent
+267914,2065,269979,27,4.173585,submitted (exit_cost),20240402_sweagent_claude3opus,django__django-15572,2024-04-02,sweagent
+245876,1926,247802,25,3.83259,submitted,20240402_sweagent_claude3opus,django__django-16145,2024-04-02,sweagent
+269476,2200,271676,27,4.207139999999999,submitted (exit_cost),20240402_sweagent_claude3opus,django__django-16662,2024-04-02,sweagent
+237717,3830,241547,20,3.853005,submitted,20240402_sweagent_claude3opus,psf__requests-1766,2024-04-02,sweagent
+257151,2552,259703,19,4.048665,submitted (exit_cost),20240402_sweagent_claude3opus,pydata__xarray-6599,2024-04-02,sweagent
+144084,1093,145177,13,2.243235,submitted,20240402_sweagent_claude3opus,pytest-dev__pytest-10051,2024-04-02,sweagent
+117272,881,118153,11,1.825155,submitted,20240402_sweagent_claude3opus,pytest-dev__pytest-8399,2024-04-02,sweagent
+261037,1688,262725,25,4.042154999999999,submitted (exit_cost),20240402_sweagent_claude3opus,scikit-learn__scikit-learn-14141,2024-04-02,sweagent
+366846,849,367695,11,5.566365,submitted (exit_cost),20240402_sweagent_claude3opus,sphinx-doc__sphinx-11510,2024-04-02,sweagent
+297962,935,298897,8,4.539555,submitted (exit_cost),20240402_sweagent_claude3opus,sphinx-doc__sphinx-8551,2024-04-02,sweagent
+77594,723,78317,7,1.218135,submitted,20240402_sweagent_claude3opus,sphinx-doc__sphinx-9711,2024-04-02,sweagent
+226161,2605,228766,19,3.58779,submitted,20240402_sweagent_claude3opus,sympy__sympy-13974,2024-04-02,sweagent
+264060,2345,266405,20,4.136775,submitted (exit_cost),20240402_sweagent_claude3opus,sympy__sympy-17630,2024-04-02,sweagent
+258009,2054,260063,23,4.024185,submitted (exit_cost),20240402_sweagent_claude3opus,sympy__sympy-21596,2024-04-02,sweagent
+400361,3199,403560,36,4.09958,submitted (exit_cost),20240402_sweagent_gpt4,astropy__astropy-12907,2024-04-02,sweagent
+87100,790,87890,10,0.8947000000000002,submitted,20240402_sweagent_gpt4,astropy__astropy-7606,2024-04-02,sweagent
+382128,6868,388996,30,4.0273200000000005,submitted (exit_cost),20240402_sweagent_gpt4,django__django-11206,2024-04-02,sweagent
+397187,4596,401783,31,4.10975,submitted (exit_cost),20240402_sweagent_gpt4,django__django-11740,2024-04-02,sweagent
+235129,3202,238331,24,2.44735,submitted,20240402_sweagent_gpt4,django__django-12262,2024-04-02,sweagent
+39154,486,39640,5,0.40612,submitted,20240402_sweagent_gpt4,django__django-13089,2024-04-02,sweagent
+387553,4230,391783,33,4.00243,submitted (exit_cost),20240402_sweagent_gpt4,django__django-13406,2024-04-02,sweagent
+265159,2257,267416,21,2.7193000000000005,submitted,20240402_sweagent_gpt4,django__django-13821,2024-04-02,sweagent
+102600,2187,104787,9,1.09161,submitted,20240402_sweagent_gpt4,django__django-14351,2024-04-02,sweagent
+76594,1150,77744,8,0.80044,submitted,20240402_sweagent_gpt4,django__django-14765,2024-04-02,sweagent
+164587,1393,165980,17,1.6876600000000004,submitted,20240402_sweagent_gpt4,django__django-15277,2024-04-02,sweagent
+108948,1989,110937,12,1.1491500000000003,submitted,20240402_sweagent_gpt4,django__django-15572,2024-04-02,sweagent
+396218,3955,400173,40,4.080830000000001,submitted (exit_cost),20240402_sweagent_gpt4,django__django-16145,2024-04-02,sweagent
+141568,1936,143504,15,1.47376,submitted,20240402_sweagent_gpt4,django__django-16662,2024-04-02,sweagent
+50291,559,50850,6,0.51968,submitted,20240402_sweagent_gpt4,psf__requests-1766,2024-04-02,sweagent
+398490,6143,404633,27,4.16919,submitted (exit_cost),20240402_sweagent_gpt4,pydata__xarray-6599,2024-04-02,sweagent
+107198,990,108188,12,1.1016800000000002,submitted,20240402_sweagent_gpt4,pytest-dev__pytest-10051,2024-04-02,sweagent
+84981,719,85700,9,0.87138,submitted,20240402_sweagent_gpt4,pytest-dev__pytest-8399,2024-04-02,sweagent
+179286,2204,181490,19,1.8589800000000003,submitted,20240402_sweagent_gpt4,scikit-learn__scikit-learn-14141,2024-04-02,sweagent
+405873,2240,408113,19,4.125929999999999,submitted (exit_cost),20240402_sweagent_gpt4,sphinx-doc__sphinx-11510,2024-04-02,sweagent
+386940,4502,391442,35,4.004460000000001,submitted (exit_cost),20240402_sweagent_gpt4,sphinx-doc__sphinx-8551,2024-04-02,sweagent
+57366,662,58028,6,0.59352,submitted,20240402_sweagent_gpt4,sphinx-doc__sphinx-9711,2024-04-02,sweagent
+381090,7967,389057,27,4.049910000000001,submitted (exit_cost),20240402_sweagent_gpt4,sympy__sympy-13974,2024-04-02,sweagent
+393809,3920,397729,32,4.05569,submitted (exit_cost),20240402_sweagent_gpt4,sympy__sympy-17630,2024-04-02,sweagent
+137522,1497,139019,14,1.42013,submitted,20240402_sweagent_gpt4,sympy__sympy-21596,2024-04-02,sweagent
+542768,5346,548114,34,1.7084940000000002,submitted,20240620_sweagent_claude3.5sonnet,astropy__astropy-12907,2024-06-20,sweagent
+98612,948,99560,10,0.310056,submitted,20240620_sweagent_claude3.5sonnet,astropy__astropy-7606,2024-06-20,sweagent
+202221,3913,206134,18,0.665358,submitted,20240620_sweagent_claude3.5sonnet,django__django-11206,2024-06-20,sweagent
+1283481,11038,1294519,73,4.016012999999999,submitted (exit_cost),20240620_sweagent_claude3.5sonnet,django__django-11740,2024-06-20,sweagent
+1089923,8430,1098353,68,3.396219000000002,submitted,20240620_sweagent_claude3.5sonnet,django__django-12262,2024-06-20,sweagent
+73378,664,74042,7,0.230094,submitted,20240620_sweagent_claude3.5sonnet,django__django-13089,2024-06-20,sweagent
+1247114,17746,1264860,56,4.007532000000001,submitted (exit_cost),20240620_sweagent_claude3.5sonnet,django__django-13406,2024-06-20,sweagent
+300737,2030,302767,20,0.9326610000000004,submitted,20240620_sweagent_claude3.5sonnet,django__django-13821,2024-06-20,sweagent
+907150,5623,912773,54,2.805795,submitted,20240620_sweagent_claude3.5sonnet,django__django-14351,2024-06-20,sweagent
+109371,1032,110403,11,0.3435929999999999,submitted,20240620_sweagent_claude3.5sonnet,django__django-14765,2024-06-20,sweagent
+252214,2015,254229,21,0.786867,submitted,20240620_sweagent_claude3.5sonnet,django__django-15277,2024-06-20,sweagent
+178288,1576,179864,16,0.558504,submitted,20240620_sweagent_claude3.5sonnet,django__django-15572,2024-06-20,sweagent
+162081,1061,163142,8,0.5021579999999999,submitted,20240620_sweagent_claude3.5sonnet,django__django-16145,2024-06-20,sweagent
+354680,3958,358638,28,1.1234100000000002,submitted,20240620_sweagent_claude3.5sonnet,django__django-16662,2024-06-20,sweagent
+164430,1624,166054,15,0.51765,submitted,20240620_sweagent_claude3.5sonnet,psf__requests-1766,2024-06-20,sweagent
+271932,2831,274763,20,0.858261,submitted,20240620_sweagent_claude3.5sonnet,pydata__xarray-6599,2024-06-20,sweagent
+134715,1366,136081,12,0.424635,submitted,20240620_sweagent_claude3.5sonnet,pytest-dev__pytest-10051,2024-06-20,sweagent
+101262,787,102049,9,0.315591,submitted,20240620_sweagent_claude3.5sonnet,pytest-dev__pytest-8399,2024-06-20,sweagent
+109241,1020,110261,11,0.3430229999999999,submitted,20240620_sweagent_claude3.5sonnet,scikit-learn__scikit-learn-14141,2024-06-20,sweagent
+1077279,2544,1079823,27,3.269996999999999,submitted,20240620_sweagent_claude3.5sonnet,sphinx-doc__sphinx-11510,2024-06-20,sweagent
+1155855,13783,1169638,57,3.67431,submitted,20240620_sweagent_claude3.5sonnet,sphinx-doc__sphinx-8551,2024-06-20,sweagent
+144449,1815,146264,13,0.460572,submitted,20240620_sweagent_claude3.5sonnet,sphinx-doc__sphinx-9711,2024-06-20,sweagent
+1288874,14508,1303382,71,4.084242,submitted (exit_cost),20240620_sweagent_claude3.5sonnet,sympy__sympy-13974,2024-06-20,sweagent
+824554,11086,835640,43,2.639952,submitted,20240620_sweagent_claude3.5sonnet,sympy__sympy-17630,2024-06-20,sweagent
+1289779,10862,1300641,78,4.032267,submitted (exit_cost),20240620_sweagent_claude3.5sonnet,sympy__sympy-21596,2024-06-20,sweagent
+782582,7497,790079,57,4.025365,submitted (exit_cost),20240728_sweagent_gpt4o,astropy__astropy-12907,2024-07-28,sweagent
+75646,554,76200,9,0.38654,submitted,20240728_sweagent_gpt4o,astropy__astropy-7606,2024-07-28,sweagent
+162113,1524,163637,18,0.8334250000000001,submitted,20240728_sweagent_gpt4o,django__django-11206,2024-07-28,sweagent
+798829,2352,801181,33,4.029425,exit_cost,20240728_sweagent_gpt4o,django__django-11740,2024-07-28,sweagent
+788840,5973,794813,64,4.033795,submitted (exit_cost),20240728_sweagent_gpt4o,django__django-12262,2024-07-28,sweagent
+120040,1149,121189,13,0.6174350000000001,submitted,20240728_sweagent_gpt4o,django__django-13089,2024-07-28,sweagent
+791782,4082,795864,69,4.0201400000000005,submitted (exit_cost),20240728_sweagent_gpt4o,django__django-13406,2024-07-28,sweagent
+781446,6513,787959,54,4.004925000000003,submitted (exit_cost),20240728_sweagent_gpt4o,django__django-13821,2024-07-28,sweagent
+799584,5181,804765,60,4.075634999999999,submitted (exit_cost),20240728_sweagent_gpt4o,django__django-14351,2024-07-28,sweagent
+794337,5015,799352,68,4.046910000000002,submitted (exit_cost),20240728_sweagent_gpt4o,django__django-14765,2024-07-28,sweagent
+94806,641,95447,10,0.483645,submitted,20240728_sweagent_gpt4o,django__django-15277,2024-07-28,sweagent
+112257,1168,113425,13,0.5788050000000001,submitted,20240728_sweagent_gpt4o,django__django-15572,2024-07-28,sweagent
+787157,4439,791596,78,4.00237,submitted (exit_cost),20240728_sweagent_gpt4o,django__django-16145,2024-07-28,sweagent
+794556,5448,800004,72,4.054500000000001,submitted (exit_cost),20240728_sweagent_gpt4o,django__django-16662,2024-07-28,sweagent
+82044,641,82685,9,0.419835,submitted,20240728_sweagent_gpt4o,psf__requests-1766,2024-07-28,sweagent
+794930,5583,800513,53,4.058395,submitted (exit_cost),20240728_sweagent_gpt4o,pydata__xarray-6599,2024-07-28,sweagent
+163991,1173,165164,18,0.8375499999999999,submitted,20240728_sweagent_gpt4o,pytest-dev__pytest-10051,2024-07-28,sweagent
+117984,702,118686,11,0.6004500000000002,submitted,20240728_sweagent_gpt4o,pytest-dev__pytest-8399,2024-07-28,sweagent
+76273,490,76763,9,0.388715,submitted,20240728_sweagent_gpt4o,scikit-learn__scikit-learn-14141,2024-07-28,sweagent
+691727,804,692531,14,3.470695,submitted,20240728_sweagent_gpt4o,sphinx-doc__sphinx-11510,2024-07-28,sweagent
+788625,4881,793506,73,4.0163400000000005,submitted (exit_cost),20240728_sweagent_gpt4o,sphinx-doc__sphinx-8551,2024-07-28,sweagent
+398799,2238,401037,29,2.027565,submitted,20240728_sweagent_gpt4o,sphinx-doc__sphinx-9711,2024-07-28,sweagent
+797958,6315,804273,60,4.084515000000001,submitted (exit_cost),20240728_sweagent_gpt4o,sympy__sympy-13974,2024-07-28,sweagent
+783744,7724,791468,54,4.03458,submitted (exit_cost),20240728_sweagent_gpt4o,sympy__sympy-17630,2024-07-28,sweagent
+792856,5604,798460,63,4.04834,submitted (exit_cost),20240728_sweagent_gpt4o,sympy__sympy-21596,2024-07-28,sweagent
+192220,5192,197412,34,0.5645775,submitted,20250511_sweagent_lm_32b,astropy__astropy-12907,2025-05-11,sweagent
+57826,1224,59050,13,0.1750625,submitted,20250511_sweagent_lm_32b,astropy__astropy-7606,2025-05-11,sweagent
+250909,5883,256792,31,0.7024000000000001,submitted,20250511_sweagent_lm_32b,django__django-11206,2025-05-11,sweagent
+887981,11827,899808,76,2.4050675,submitted (exit_cost),20250511_sweagent_lm_32b,django__django-11740,2025-05-11,sweagent
+933505,14041,947546,76,2.5431950000000003,submitted (exit_cost),20250511_sweagent_lm_32b,django__django-12262,2025-05-11,sweagent
+40341,1051,41392,7,0.11776,submitted,20250511_sweagent_lm_32b,django__django-13089,2025-05-11,sweagent
+827654,4822,832476,76,2.3299225000000003,submitted (exit_cost),20250511_sweagent_lm_32b,django__django-13406,2025-05-11,sweagent
+62821,1520,64341,15,0.1857175,submitted,20250511_sweagent_lm_32b,django__django-13821,2025-05-11,sweagent
+643487,5014,648501,76,1.768485000000001,exit_cost,20250511_sweagent_lm_32b,django__django-14351,2025-05-11,sweagent
+41520,1671,43191,11,0.12947,submitted,20250511_sweagent_lm_32b,django__django-14765,2025-05-11,sweagent
+223618,1558,225176,26,0.6069575,submitted,20250511_sweagent_lm_32b,django__django-15277,2025-05-11,sweagent
+324318,6034,330352,41,0.8964175000000002,submitted,20250511_sweagent_lm_32b,django__django-15572,2025-05-11,sweagent
+519286,4974,524260,76,1.41528,submitted (exit_cost),20250511_sweagent_lm_32b,django__django-16145,2025-05-11,sweagent
+969858,18734,988592,76,2.66791,submitted (exit_cost),20250511_sweagent_lm_32b,django__django-16662,2025-05-11,sweagent
+563718,9376,573094,76,1.5791700000000004,submitted (exit_cost),20250511_sweagent_lm_32b,psf__requests-1766,2025-05-11,sweagent
+639668,22447,662115,48,2.0294975,submitted (exit_context),20250511_sweagent_lm_32b,pydata__xarray-6599,2025-05-11,sweagent
+57870,1338,59208,11,0.171795,submitted,20250511_sweagent_lm_32b,pytest-dev__pytest-10051,2025-05-11,sweagent
+50569,947,51516,8,0.1447325,submitted,20250511_sweagent_lm_32b,pytest-dev__pytest-8399,2025-05-11,sweagent
+190540,2747,193287,35,0.5275475,submitted,20250511_sweagent_lm_32b,scikit-learn__scikit-learn-14141,2025-05-11,sweagent
+1025688,17262,1042950,76,2.8221825000000003,submitted (exit_cost),20250511_sweagent_lm_32b,sphinx-doc__sphinx-11510,2025-05-11,sweagent
+618746,6596,625342,76,1.6996925,submitted (exit_cost),20250511_sweagent_lm_32b,sphinx-doc__sphinx-8551,2025-05-11,sweagent
+270565,6936,277501,38,0.7589625000000001,submitted,20250511_sweagent_lm_32b,sphinx-doc__sphinx-9711,2025-05-11,sweagent
+120941,3024,123965,22,0.3483425000000001,submitted,20250511_sweagent_lm_32b,sympy__sympy-13974,2025-05-11,sweagent
+207441,5819,213260,32,0.598735,submitted,20250511_sweagent_lm_32b,sympy__sympy-17630,2025-05-11,sweagent
+589001,4808,593809,76,1.6931425,exit_cost,20250511_sweagent_lm_32b,sympy__sympy-21596,2025-05-11,sweagent
+129026,568,129594,12,0.0878901999999999,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,astropy__astropy-12907,2025-08-04,sweagent
+148192,506,148698,19,0.1021208,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,astropy__astropy-7606,2025-08-04,sweagent
+39835,323,40158,13,0.0348766,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-11206,2025-08-04,sweagent
+1173224,1882,1175106,101,0.8026643,exit_cost,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-11740,2025-08-04,sweagent
+88074,244,88318,13,0.0637418,submitted (exit_error),20250804_codesweep_sweagent_kimi_k2_instruct,django__django-12262,2025-08-04,sweagent
+120335,362,120697,16,0.086583,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-13089,2025-08-04,sweagent
+783706,1427,785133,40,0.5128535999999999,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-13406,2025-08-04,sweagent
+88873,456,89329,17,0.0665847,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-13821,2025-08-04,sweagent
+3150232,4967,3155199,101,1.999117200000001,submitted (exit_cost),20250804_codesweep_sweagent_kimi_k2_instruct,django__django-14351,2025-08-04,sweagent
+53122,555,53677,13,0.0417053,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-14765,2025-08-04,sweagent
+222797,539,223336,28,0.1547308,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-15277,2025-08-04,sweagent
+96121,869,96990,18,0.0722767999999999,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-15572,2025-08-04,sweagent
+144605,569,145174,22,0.1049698,submitted (exit_command_timeout),20250804_codesweep_sweagent_kimi_k2_instruct,django__django-16145,2025-08-04,sweagent
+157779,710,158489,15,0.1077492,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,django__django-16662,2025-08-04,sweagent
+83092,499,83591,17,0.0636058999999999,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,psf__requests-1766,2025-08-04,sweagent
+3312512,3083,3315595,101,2.1164406,submitted (exit_cost),20250804_codesweep_sweagent_kimi_k2_instruct,pydata__xarray-6599,2025-08-04,sweagent
+156862,681,157543,17,0.1061365,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,pytest-dev__pytest-10051,2025-08-04,sweagent
+78446,600,79046,10,0.0542364,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,pytest-dev__pytest-8399,2025-08-04,sweagent
+28291,461,28752,10,0.0239601,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,scikit-learn__scikit-learn-14141,2025-08-04,sweagent
+273421,884,274305,20,0.1801931,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,sphinx-doc__sphinx-11510,2025-08-04,sweagent
+128825,654,129479,16,0.0898086,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,sphinx-doc__sphinx-8551,2025-08-04,sweagent
+183133,534,183667,17,0.1232794,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,sphinx-doc__sphinx-9711,2025-08-04,sweagent
+271523,840,272363,22,0.1889912999999999,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,sympy__sympy-13974,2025-08-04,sweagent
+135144,689,135833,19,0.0947178999999999,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,sympy__sympy-17630,2025-08-04,sweagent
+716312,683,716995,26,0.4359120999999999,submitted,20250804_codesweep_sweagent_kimi_k2_instruct,sympy__sympy-21596,2025-08-04,sweagent

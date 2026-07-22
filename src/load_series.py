@@ -132,6 +132,32 @@ def load_fred_macro():
                 "notes": "Federal Funds Effective Rate (%). Monthly.",
             })
 
+    # SLOOS — Senior Loan Officer Opinion Survey, чистый процент банков,
+    # ужесточивших стандарты по коммерческим кредитам. Для H2 это прямее ставки:
+    # ставка — цена денег, SLOOS — их ДОСТУПНОСТЬ, а нанимающая джунов фирма
+    # упирается в доступность. Ряд с 1990Q2, то есть покрывает и дот-ком.
+    # M2 разд. 7 показал, что совокупный VC как индикатор H2 непригоден
+    # (концентрация в нескольких ИИ-лабораториях); SLOOS этой болезни не имеет.
+    for sid, who in [("drtscilm", "крупные и средние фирмы"), ("drtscis", "малые фирмы")]:
+        f = RAW_DIR / f"fred_sloos_{sid}.csv"
+        if not f.exists():
+            continue
+        df_s = pd.read_csv(f)
+        col = sid.upper()
+        df_s["observation_date"] = pd.to_datetime(df_s["observation_date"])
+        for _, row in df_s.iterrows():
+            if pd.notna(row[col]):
+                series.append({
+                    "observation_date": row["observation_date"],
+                    "value": row[col],
+                    "source": "FRED (Federal Reserve, SLOOS)",
+                    "variable_type": f"credit_tightening_{sid}",
+                    "geography": "US",
+                    "cohort": None,
+                    "notes": f"SLOOS: чистый % банков, ужесточивших стандарты C&I кредитов, "
+                             f"{who}. Квартально, с 1990Q2. Положительное = ужесточение.",
+                })
+
     # Indeed Software Development from FRED (for validation/comparison)
     df_indeed = pd.read_csv(RAW_DIR / "fred_indeed_softdev_us.csv")
     df_indeed["observation_date"] = pd.to_datetime(df_indeed["observation_date"])
@@ -191,6 +217,65 @@ def load_epoch_prices():
 
     return pd.DataFrame(series)
 
+def load_qwi():
+    """
+    QWI (Census LEHD): найм и занятость по возрастам, квартально, с 1994 года.
+
+    Второй — независимый от ADP и национально репрезентативный — источник зависимой
+    переменной, и единственный, дающий ПОТОК (`HirA`, найм за квартал), а не запас.
+    Покрывает дот-ком 2001-2004, то есть даёт шаблон коррекции без ИИ.
+
+    Файл собирается `src/fetch_qwi.py` (релиз пиннится там).
+    """
+    path = RAW_DIR / "qwi/qwi_us_sa_national_R2026Q2.csv.gz"
+    if not path.exists():
+        print(f"  ⚠ QWI пропущен: нет {path} — запусти python src/fetch_qwi.py")
+        return pd.DataFrame()
+
+    AGES = {"A02": "19-21", "A03": "22-24", "A04": "25-34",
+            "A05": "35-44", "A06": "45-54", "A07": "55-64"}
+    INDUSTRIES = {"00": "all industries", "51": "Information",
+                  "54": "Professional, Scientific & Technical"}
+    # Флаги LEHD, при которых значение публикуемо без существенного искажения.
+    # Остальные (5 подавлено, 9 зашумлено, ...) не выбрасываются, а помечаются:
+    # решение принимает анализ, а не загрузчик.
+    GOOD_FLAGS = {1, 6, 10}
+
+    df = pd.read_csv(path, dtype={"industry": str, "agegrp": str})
+    df = df[(df.sex == 0) & df.agegrp.isin(AGES) & df.industry.isin(INDUSTRIES)]
+    df["observation_date"] = pd.to_datetime(
+        dict(year=df.year, month=(df.quarter - 1) * 3 + 1, day=1)
+    )
+
+    series = []
+    for measure, vtype in [("Emp", "qwi_employment"), ("HirA", "qwi_hires")]:
+        flag_col = "s" + measure
+        for _, row in df.iterrows():
+            val = row[measure]
+            if pd.isna(val):
+                continue
+            suspect = "" if row[flag_col] in GOOD_FLAGS else \
+                      f" ВНИМАНИЕ: флаг качества LEHD={row[flag_col]} (подавлено/искажено)."
+            series.append({
+                "observation_date": row["observation_date"],
+                "value": val,
+                "source": "Census LEHD QWI (R2026Q2)",
+                "variable_type": vtype,
+                "geography": "US",
+                "cohort": f"{AGES[row['agegrp']]} × {INDUSTRIES[row['industry']]}",
+                "notes": (
+                    f"{'Beginning-of-quarter employment' if measure == 'Emp' else 'Hires (all accessions)'}, "
+                    f"counts. Age {AGES[row['agegrp']]}, NAICS {row['industry']} "
+                    f"({INDUSTRIES[row['industry']]}), both sexes, private ownership. "
+                    f"Quarterly, NOT seasonally adjusted.{suspect}"
+                ),
+            })
+
+    out = pd.DataFrame(series)
+    assert len(out) > 0, "QWI не загрузился — проверь схему файла"
+    return out
+
+
 def consolidate():
     """Consolidate all series into single wide dataframe."""
     print("Loading data...")
@@ -201,6 +286,7 @@ def consolidate():
         load_fred_macro(),
         load_epoch_benchmarks(),
         load_epoch_prices(),
+        load_qwi(),
     ]
 
     consolidated = pd.concat(dfs, ignore_index=True)

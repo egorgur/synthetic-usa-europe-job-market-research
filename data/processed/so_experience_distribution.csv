@@ -1,0 +1,14 @@
+measure,year,n_respondents,n_junior,junior_share_pct,column
+pro,2017,40890,8323,20.35,YearsCodedJob
+pro,2018,77903,23421,30.06,YearsCodingProf
+pro,2019,74331,16405,22.07,YearsCodePro
+pro,2020,46349,9806,21.16,YearsCodePro
+pro,2021,61216,11218,18.33,YearsCodePro
+pro,2022,51833,8561,16.52,YearsCodePro
+total,2017,51145,4257,8.32,YearsProgram
+total,2018,93835,10682,11.38,YearsCoding
+total,2019,87938,7155,8.14,YearsCode
+total,2020,57684,3575,6.2,YearsCode
+total,2021,81641,6526,7.99,YearsCode
+total,2022,71331,6330,8.87,YearsCode
+total,2025,43042,1707,3.97,YearsCode

@@ -219,3 +219,21 @@ __marimo__/
 
 # SO Survey raw microdata (135MB, exceeds GitHub limit; reproducible via URL in data/COLLECTION_LOG.md)
 data/raw/so_survey_2025_results.csv
+
+# IPUMS: полные выгрузки (~1.4 ГБ) — воспроизводятся `python src/fetch_ipums.py --full`.
+# Пилоты (usa_pilot, cps_pilot) в git ЛЕЖАТ: на них держатся выводы о размерах ячеек
+# в data/COLLECTION_LOG.md, разделы A3/A3b, и перезаказывать их ради проверки — лишнее.
+data/raw/ipums/*_full/
+# Тонкие ACS 2001-2004 (65 МБ): выровненное окно дот-кома,
+# `fetch_ipums.py --collection usa --dotcom`. В git — агрегат.
+data/raw/ipums/*_dotcom/
+
+# QWI: кэш докачки по штатам. Это промежуточный артефакт `--detail`, а не данные:
+# итог склеен в qwi_states_n4_software_*.csv.gz, который в git есть.
+data/raw/qwi/_states_n4/
+
+# Архивы опросов Stack Overflow: ~86 МБ, качаются `python src/fetch_so_survey.py`.
+# В git идёт производный агрегат data/processed/so_experience_distribution.csv.
+data/raw/so_surveys/
+
+data/raw/hn_hiring_counts_cache.csv
