@@ -237,3 +237,6 @@ data/raw/qwi/_states_n4/
 data/raw/so_surveys/
 
 data/raw/hn_hiring_counts_cache.csv
+
+# LibreOffice/OpenOffice lock-файлы
+.~lock.*#

@@ -96,10 +96,43 @@ https://epoch.ai/benchmarks/swe-bench-verified
 
 ## Контр-литература (лагерь H3 «эффект мал») — для литобзора
 
-**★ Humlum & Vestergaard, NBER WP w33777** — датские адм. данные, precise null effects (<2% через 2 года), включая early-career. Ранняя версия: «Large Language Models, Small Labor Market Effects» (апр. 2025); ревизия: «Still Waters, Rapid Currents». **[PDF]**
+**★ Humlum A., Vestergaard E., «Still Waters, Rapid Currents: Early Labor Market
+Transformation under Generative AI»** — NBER WP **w33777**, выпуск **май 2025**,
+ревизия **март 2026**. Датские административные данные, связанные с опросами о внедрении.
+Ранее ходила под названием «Large Language Models, Small Labor Market Effects». **[PDF]**
 https://www.nber.org/papers/w33777 · https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5219933
 
-**→ CPS-исследования (Eckhardt & Goldschlag 2025; Dominski & Lee 2025)** — точные ссылки достать через обзор Stanford (раздел A). Годы требуют сверки по первоисточникам.
+> ✅ **Сверено по странице NBER 2026-07-22:** авторство, полное название, номер WP,
+> даты выпуска и ревизии. Из аннотации подтверждается формулировка **precise null
+> effects on earnings and recorded hours** в пределах двух лет после запуска ChatGPT,
+> и что трансформация идёт через реорганизацию задач, а не через немедленные изменения
+> зарплат и занятости.
+>
+> ⚠️ **НЕ подтверждено:** прежняя запись здесь гласила «<2% через 2 года, включая
+> early-career». Ни величина порога, ни разрез по early-career в аннотации не
+> встречаются, а полный текст за пейволом NBER. **Цитировать «<2%» и «включая
+> early-career» до чтения PDF нельзя.** Ни один расчёт в работе на эти числа
+> не опирается — они фигурировали только в этом справочнике.
+>
+> ⚠️ Дата «апрель 2025» у ранней версии относилась, видимо, к выкладке на SSRN;
+> проверить не удалось — SSRN отдаёт 403 на автоматические запросы. У NBER
+> выпуск датирован маем 2025.
+
+**★ Eckhardt S., Goldschlag N., «AI and Jobs: The Final Word (Until the Next One):
+Searching for Signs of Upheaval»** — Economic Innovation Group, **август 2025**.
+Пять мер AI-экспозиции из четырёх работ; ключевой аргумент лагеря H3. **[PDF]**
+https://eig.org/wp-content/uploads/2025/08/EIG-AI-and-Jobs.pdf
+
+**★ Dominski J., Lee Y.S., «Advancing AI Capabilities and Evolving Labor Outcomes»** —
+arXiv:2507.08244, подано **11 июля 2025**. Динамическая мера экспозиции, построенная
+LLM; CPS, окна окт-2022…мар-2023 против окт-2024…мар-2025. **[PDF]**
+https://arxiv.org/abs/2507.08244
+
+> ✅ **Авторство и годы обеих работ сверены по первоисточникам 2026-07-22.**
+> У Eckhardt & Goldschlag дата взята из XMP-метаданных PDF (CreateDate 2025-08-14)
+> и совпадает с путём публикации на сайте EIG; титульный лист даты не содержит.
+> Скачанный ранее `data/raw/pdf/` файл побайтово идентичен тому, что отдаёт ссылка
+> (совпадение MD5), то есть локальная копия и есть первоисточник.
 
 ---
 
