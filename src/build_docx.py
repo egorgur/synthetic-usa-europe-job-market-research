@@ -1,8 +1,9 @@
 """
 paper/article.md -> paper/article.docx, оформление как в образце.
 
-Стили взяты не на глаз, а вынуты из `Quantitative_Assessment_AI_Russian_IT_DiD_4.docx`
-(`word/styles.xml`) и воспроизведены один в один:
+Стили взяты не на глаз, а вынуты из `paper/reference/Quantitative_Assessment_AI_Russian_IT_DiD_4.docx`
+(`word/styles.xml`) и воспроизведены один в один. Образец лежит в репозитории,
+иначе происхождение чисел ниже непроверяемо:
 
     paper title  24 пт, по центру
     Author        9 пт, по центру
